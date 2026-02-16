@@ -1,0 +1,2 @@
+import { useData } from '@/contexts/DataContext';
+export function TendersPage(){ const { opportunities } = useData(); return <div><h2 className="text-xl font-semibold mb-3">Tenders</h2><table className="w-full text-sm"><thead><tr><th>No.</th><th>Name</th><th>Client</th><th>Status</th><th>Value</th></tr></thead><tbody>{opportunities.map((o:any)=><tr key={o.id} className="border-b"><td>{o.tenderNo}</td><td>{o.tenderName}</td><td>{o.clientName}</td><td>{o.status}</td><td>{o.value.toLocaleString()}</td></tr>)}</tbody></table></div>; }

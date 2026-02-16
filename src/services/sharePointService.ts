@@ -1,0 +1,13 @@
+export type SharePointConfig = { siteUrl: string; syncMethod: 'direct'|'power_automate'|'csv'|'webhook'; dataEntrySheet: string; lastSyncTime?: string };
+export type SyncLog = { id: string; time: string; method: string; status: 'success'|'failed'; message: string };
+const CK='sharepoint_config'; const LK='sharepoint_sync_logs';
+export const getConfig = (): SharePointConfig => JSON.parse(localStorage.getItem(CK) || '{"siteUrl":"","syncMethod":"direct","dataEntrySheet":"MASTER TENDER LIST AVENIR"}');
+export const saveConfig = (c: SharePointConfig) => localStorage.setItem(CK, JSON.stringify(c));
+export const getSyncLogs = (): SyncLog[] => JSON.parse(localStorage.getItem(LK) || '[]');
+export const addSyncLog = (l: SyncLog) => localStorage.setItem(LK, JSON.stringify([l, ...getSyncLogs()]));
+export const clearSyncLogs = () => localStorage.removeItem(LK);
+export const exportLogs = () => JSON.stringify(getSyncLogs(), null, 2);
+export const testConnection = async () => ({ ok: true, message: 'Connection simulated' });
+export const syncCSV = async () => ({ ok: true });
+export const syncPowerAutomate = async () => ({ ok: true });
+export const getSyncStatus = () => ({ connected: !!getConfig().siteUrl, lastSyncTime: getConfig().lastSyncTime });

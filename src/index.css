@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 20% 97%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --primary: 217 91% 60%;
+  --accent: 142 76% 36%;
+  --destructive: 0 84% 60%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 40%;
+  --success: 142 76% 36%;
+  --warning: 38 92% 50%;
+  --info: 199 89% 48%;
+  --pending: 262 83% 58%;
+}
+.dark {
+  --background: 222 47% 8%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+}
+* { @apply border-gray-200 dark:border-gray-700; }
+body { font-family: 'Inter', sans-serif; @apply bg-background text-foreground; }
+.glass-card { @apply bg-card/80 backdrop-blur border shadow-sm; }
+.kpi-card { @apply relative overflow-hidden hover:-translate-y-1 transition-all; }
+.status-badge { @apply px-2 py-1 rounded-full text-xs font-semibold; }
+.sidebar-nav-item { @apply flex items-center gap-2 px-2 py-1.5 rounded hover:bg-muted; }
+.scrollbar-thin::-webkit-scrollbar { width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-muted-foreground/30 rounded; }
+.text-gradient { @apply bg-gradient-to-r from-primary to-info bg-clip-text text-transparent; }
+.animate-fade-in { animation: fadeIn .35s ease-out both; }
+@keyframes fadeIn { from{opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }

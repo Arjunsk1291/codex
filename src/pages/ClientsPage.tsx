@@ -1,0 +1,2 @@
+import { useData } from '@/contexts/DataContext';
+export function ClientsPage(){ const { clientData } = useData(); return <div><h2 className="text-xl font-semibold mb-3">Clients</h2><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">{clientData.map((c:any,i:number)=><div key={c.name} className="border rounded p-3"><p className="text-xs text-muted-foreground">#{i+1}</p><p className="font-semibold">{c.name}</p><p>{c.count} opportunities</p><p className="text-primary">{c.value.toLocaleString()}</p></div>)}</div></div>; }
